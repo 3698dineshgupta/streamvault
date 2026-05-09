@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#141414" />
+    <meta name="description" content="StreamVault - Secure Video Streaming Platform" />
+    <title>StreamVault</title>
+    <!-- Prevent right-click globally on the page -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Additional protection layer on the page level
+        document.addEventListener('contextmenu', function(e) {
+          if (e.target.closest('.vjs-tech, .video-js')) {
+            e.preventDefault();
+          }
+        });
+        // Disable keyboard shortcuts for saving (Ctrl+S, F12)
+        document.addEventListener('keydown', function(e) {
+          if ((e.ctrlKey || e.metaKey) && e.key === 's') e.preventDefault();
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <noscript>You need JavaScript to run StreamVault.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

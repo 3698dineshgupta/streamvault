@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  @apply bg-surface text-white font-body;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #141414; }
+::-webkit-scrollbar-thumb { background: #444; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #E50914; }
+
+/* ─── Video.js overrides ─── */
+.video-js .vjs-big-play-button {
+  background: rgba(229, 9, 20, 0.8) !important;
+  border: none !important;
+  border-radius: 50% !important;
+  width: 70px !important;
+  height: 70px !important;
+  line-height: 70px !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  transition: background 0.2s !important;
+}
+.video-js .vjs-big-play-button:hover { background: rgba(229, 9, 20, 1) !important; }
+.video-js .vjs-control-bar { background: linear-gradient(transparent, rgba(0,0,0,0.9)) !important; }
+.video-js .vjs-play-progress { background: #E50914 !important; }
+.video-js .vjs-volume-level { background: #E50914 !important; }
+.video-js .vjs-slider:focus { box-shadow: none !important; }
+
+/* Disable right click on player */
+.vjs-tech { pointer-events: none; }
+
+/* ─── Shimmer loading ─── */
+.shimmer {
+  background: linear-gradient(90deg, #1f1f1f 25%, #2a2a2a 50%, #1f1f1f 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ─── Card hover effects ─── */
+.video-card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, z-index 0s;
+}
+.video-card-hover:hover {
+  transform: scale(1.06);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+  z-index: 10;
+}
+
+/* ─── Gradient overlays ─── */
+.hero-gradient {
+  background: linear-gradient(
+    to right,
+    rgba(20,20,20,0.95) 0%,
+    rgba(20,20,20,0.7) 50%,
+    transparent 100%
+  );
+}
+
+.card-bottom-fade {
+  background: linear-gradient(transparent 40%, rgba(0,0,0,0.95) 100%);
+}
+
+/* ─── Custom scrollbar for carousels ─── */
+.carousel-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.carousel-scroll::-webkit-scrollbar { display: none; }
