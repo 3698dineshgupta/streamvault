@@ -138,10 +138,14 @@ app.use((err, req, res, next) => {
 });
 
 // ─────────────────────────────────────────────
-// Start Server
+// Start Server (only if not in Vercel)
 // ─────────────────────────────────────────────
-app.listen(PORT, () => {
-  console.log(`\n🎬 StreamVault backend running on http://localhost:${PORT}`);
-  console.log(`📡 Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`🔒 Security: Helmet + CORS + Rate Limiting enabled\n`);
-});
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`\n🎬 StreamVault backend running on http://localhost:${PORT}`);
+    console.log(`📡 Environment: ${process.env.NODE_ENV || 'development'}`);
+    console.log(`🔒 Security: Helmet + CORS + Rate Limiting enabled\n`);
+  });
+}
+
+module.exports = app;
