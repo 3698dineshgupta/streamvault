@@ -28,8 +28,8 @@ export default function HomePage() {
         setCategories(catsData.categories || []);
         setFeatured((recentData.videos || [])[0] || null);
 
-        // Load first 2 categories
-        const cats = (catsData.categories || []).slice(0, 2);
+        // Load first 5 categories
+        const cats = (catsData.categories || []).slice(0, 5);
         const catResults = await Promise.all(
           cats.map(cat => fetchVideos({ category: cat, limit: 15 }))
         );

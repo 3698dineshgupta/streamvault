@@ -219,7 +219,15 @@ export default function AdminPage() {
                 </div>
                 <div>
                   <label className="block text-xs text-gray-400 mb-1">Category</label>
-                  <input className={inputClass} value={form.category} onChange={e => setForm({...form, category: e.target.value})} placeholder="Movies" />
+                  <select 
+                    className={inputClass} 
+                    value={form.category} 
+                    onChange={e => setForm({...form, category: e.target.value})}
+                  >
+                    {['General', 'Movies', 'Series', 'Animation', 'Documentary', 'Music', 'Sports', 'Education'].map(cat => (
+                      <option key={cat} value={cat}>{cat}</option>
+                    ))}
+                  </select>
                 </div>
                 <div>
                   <label className="block text-xs text-gray-400 mb-1">Duration (seconds)</label>

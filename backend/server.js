@@ -25,21 +25,31 @@ const PORT = process.env.PORT || 5000;
 // ─────────────────────────────────────────────
 const connectDB = async () => {
   try {
-    let mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/streamvault';
-    try {
-      await mongoose.connect(mongoUri);
-      console.log('✅ MongoDB connected natively');
-    } catch (err) {
-      console.warn('⚠️ Native MongoDB connection failed, starting in-memory DB...');
+    const mongoUri = process.env.MONGO_URI;
+    
+    if (!mongoUri) {
+      if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
+        throw new Error('MONGO_URI environment variable is missing! Please add it to your Vercel project settings.');
+      }
+      
+      console.warn('⚠️ No MONGO_URI provided, starting in-memory DB...');
       const { MongoMemoryServer } = require('mongodb-memory-server');
       const mongoServer = await MongoMemoryServer.create();
-      mongoUri = mongoServer.getUri();
-      await mongoose.connect(mongoUri);
+      await mongoose.connect(mongoServer.getUri());
       console.log('✅ MongoDB connected (In-Memory Database)');
+      return;
     }
+
+    await mongoose.connect(mongoUri);
+    console.log('✅ MongoDB connected natively');
   } catch (err) {
     console.error('❌ MongoDB connection error:', err.message);
-    process.exit(1);
+    if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
+      // In production, we don't exit(1) as it would crash the serverless function repeatedly
+      // but we log it clearly
+    } else {
+      process.exit(1);
+    }
   }
 };
 connectDB();
